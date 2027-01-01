@@ -1,7 +1,10 @@
 function stringChop(str, size) {
-  const chunkSize = Number(size);
+  if (str === null || typeof str !== "string") {
+    return [];
+  }
 
-  if (typeof str !== "string" || !Number.isInteger(chunkSize) || chunkSize <= 0) {
+  const chunkSize = Number(size);
+  if (!Number.isInteger(chunkSize) || chunkSize <= 0) {
     return [];
   }
 
